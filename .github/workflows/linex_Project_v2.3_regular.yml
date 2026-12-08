@@ -7,19 +7,19 @@ on:
       zip_name:
         description: 'Zip Name'
         required: true
-        default: '4.9-kernel'
+        default: '4.14-kernel'
       kernel_source:
         description: 'Kernel Source'
         required: true
-        default: 'https://github.com/ThRE-Team/kernel_xiaomi_platina.git'
+        default: 'https://github.com/malkist02/android_kernel_xiaomi_sm6125.git'
       kernel_branch:
         description: 'Kernel Branch'
         required: true
-        default: '16.2'
+        default: 'kmain'
       defconfig:
         description: 'defconfig'
         required: true
-        default: 'platina_defconfig'
+        default: 'vendor/trinket-perf_defconfig vendor/xiaomi-trinket.config vendor/ksu.config vendor/ginkgo.config'
       ksu_url:
         description: 'KernelSU | false for disable'
         required: false
@@ -139,11 +139,11 @@ jobs:
           
           ${{ github.event.inputs.tweak_after_build_cmd }}
           
-      - name: Upload Image.gz-dtb
+      - name: Upload Image.gz
         uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.zip_name }}-gz-dtb
-          path: kernel-src/out/arch/arm64/boot/Image.gz-dtb
+          path: kernel-src/out/arch/arm64/boot/Image.gz
           if-no-files-found: ignore
           
       - name: Upload Image Only
