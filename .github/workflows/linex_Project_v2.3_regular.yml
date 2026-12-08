@@ -23,7 +23,7 @@ on:
       ksu_url:
         description: 'KernelSU | false for disable'
         required: false
-        default: 'curl -LSs https://raw.githubusercontent.com/ThRE-Team/KernelSU-Next/next/kernel/setup.sh | bash -s next'
+        default: 'curl -LSs https://raw.githubusercontent.com/malkist02/KernelSU/main/kernel/setup.sh | bash -s main'
       clang_url:
         description: 'Clang | false for disable'
         required: false
